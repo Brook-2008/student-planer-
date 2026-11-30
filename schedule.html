@@ -1,1 +1,191 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Weekly Schedule - Student Hub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f1f7fc;
+        }
+
+        nav {
+            background-color: #142b4a;
+        }
+
+        .schedule {
+            background-color: white;
+            padding: 25px;
+            margin-top: 35px;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            color: #142b4a;
+        }
+
+        .day {
+            background-color: #e3effa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: #142b4a;
+            color: white;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="homepage.html">Student Hub</a>
+
+            <div class="navbar-nav">
+                <a class="nav-link" href="about.html">About</a>
+                <a class="nav-link" href="homepage.html">Home</a>
+                <a class="nav-link active" href="schedule.html">Weekly Schedule</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1 class="text-center mt-4">My Weekly Schedule</h1>
+
+        <p class="text-center">
+            Plan your classes, work shifts, and activities.
+        </p>
+
+        <div class="schedule">
+
+            <h2>Add an Activity</h2>
+
+            <form>
+                <label for="activity" class="form-label">Activity</label>
+                <input type="text" id="activity" class="form-control"
+                    placeholder="Enter class or work">
+
+                <label for="day" class="form-label mt-3">Day</label>
+                <select id="day" class="form-control">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+
+                <label for="time" class="form-label mt-3">Time</label>
+                <input type="time" id="time" class="form-control">
+
+                <button type="button" onclick="addActivity()" class="btn btn-primary mt-3">
+                    Add Activity
+                </button>
+            </form>
+
+            <hr>
+
+            <h2>My Week</h2>
+
+            <div class="day">
+                <h5>Monday</h5>
+                <div id="Monday"></div>
+            </div>
+
+            <div class="day">
+                <h5>Tuesday</h5>
+                <div id="Tuesday"></div>
+            </div>
+
+            <div class="day">
+                <h5>Wednesday</h5>
+                <div id="Wednesday"></div>
+            </div>
+
+            <div class="day">
+                <h5>Thursday</h5>
+                <div id="Thursday"></div>
+            </div>
+
+            <div class="day">
+                <h5>Friday</h5>
+                <div id="Friday"></div>
+            </div>
+
+            <div class="day">
+                <h5>Saturday</h5>
+                <div id="Saturday"></div>
+            </div>
+
+            <div class="day">
+                <h5>Sunday</h5>
+                <div id="Sunday"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="text-center">
+        <p class="text-white mb-0">Student Hub | Student Planner</p>
+    </footer>
+
+    <script>
+
+        function addActivity() {
+
+            let activity = document.getElementById("activity").value;
+            let day = document.getElementById("day").value;
+            let time = document.getElementById("time").value;
+
+            if (activity == "" || time == "") {
+                alert("Please enter an activity and time");
+            }
+            else {
+
+                let timeParts = time.split(":");
+                let hour = Number(timeParts[0]);
+                let minutes = timeParts[1];
+                let ampm = "AM";
+
+                if (hour >= 12) {
+                    ampm = "PM";
+                }
+
+                if (hour > 12) {
+                    hour = hour - 12;
+                }
+
+                if (hour == 0) {
+                    hour = 12;
+                }
+
+                let newActivity = document.createElement("p");
+
+                newActivity.textContent = activity + " - " + hour + ":" + minutes + " " + ampm;
+
+                document.getElementById(day).appendChild(newActivity);
+
+                document.getElementById("activity").value = "";
+                document.getElementById("time").value = "";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
 
